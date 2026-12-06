@@ -1407,10 +1407,7 @@ function SaveLoadSystem:SetupWithLib(Window, ExistingTab)
         }
     )
 
-    -- SETTINGS
-    local settingsSection = mainSubTab:Section({Header = "Settings", Side = "Left"})
-
-    settingsSection:Button(
+    saveSection:Button(
         "ResetButton",
         {
             Name = "Reset All",
@@ -1443,6 +1440,27 @@ function SaveLoadSystem:SetupWithLib(Window, ExistingTab)
     )
 
     Window._refresh = refreshList
+    
+    local Binds = mainSubTab:Section({Side = "Left"})
+    
+    Binds:Toggle("BindsEnable", {
+        Name = "Binds Window",
+        Default = true,
+        Style = 1,
+        Callback = function(value)
+            
+        end
+    })
+
+    Binds:Dropdown("Binds", {
+        Name = "Window Type",
+        Values = {"Fixed","Window"},
+        Default = "Fixed",
+        MultiSelection = false,
+        Callback = function(value)
+            
+        end
+    })
 
     return {
         SaveNameInput = saveNameInput,
